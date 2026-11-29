@@ -1,0 +1,78 @@
+.geners-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.geners-items > div {
+  width: 100%;
+  min-width: 100px;
+  max-width: 150px;
+  min-height: 100px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  transition: 0.2s ease-in;
+  cursor: pointer;
+}
+
+.geners-items > div:hover {
+  transform: scale(1.1);
+  box-shadow: 0px 0px 5px rgba(255, 255, 255, 0.356);
+}
+
+.discover {
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin-bottom: 4px;
+  font-family: Orbitron, sans-serif;
+  font-size: 10px;
+  color: rgb(192, 38, 211);
+  width: fit-content;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.genres {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0px auto;
+  padding: 60px 40px 20px;
+}
+
+.discover-desc {
+  font-weight: 700;
+  font-size: 24px;
+  margin: 0;
+  letter-spacing: -0.5px;
+  font-family: Orbitron, sans-serif;
+}
+
+.genres-labal {
+  font-size: small;
+  font-weight: bold;
+}
+
+.geners-count {
+  font-size: xx-small;
+  letter-spacing: 1px;
+  color: #94a3b8;
+  margin-top: 5px;
+}
+
+.demo {
+  font-family: Orbitron, sans-serif;
+  margin-bottom: 1rem;
+  font-size: larger;
+}
+
+@media (max-width: 768px) {
+  .geners-items > div {
+    width: 100px;
+  }
+
+  .geners-count {
+    visibility: hidden;
+  }
+}

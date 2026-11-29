@@ -1,0 +1,154 @@
+.dropped {
+  width: 100%;
+  background: black;
+}
+
+.dropped-cover {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0px auto;
+  padding: 60px 40px 20px;
+}
+
+.just-dropped {
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin-bottom: 4px;
+  font-family: Orbitron, sans-serif;
+  font-size: 10px;
+  color: rgb(192, 38, 211);
+  width: fit-content;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.latest-episodes {
+  font-weight: 700;
+  font-size: 24px;
+  margin: 0;
+  letter-spacing: -0.5px;
+  font-family: Orbitron, sans-serif;
+}
+
+.dropped-number {
+  font-size: 23px;
+  font-weight: bold;
+  z-index: 2;
+  font-family: Orbitron, sans-serif;
+  color: transparent;
+  -webkit-text-stroke-color: rgb(192, 38, 211);
+  -webkit-text-stroke-width: 1px;
+}
+
+.dropped-lists {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.dropped-list {
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dropped-img-cover {
+  width: 150px;
+  height: 100px;
+}
+
+.dropped-img-cover > img {
+  object-fit: cover;
+  width: 150px;
+  height: 100px;
+  border-radius: 20px;
+}
+
+.dropped-colection {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.dropped-titled {
+  font-family: Orbitron, sans-serif;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.dropped-desc {
+  display: flex;
+  gap: 10px;
+  font-size: small;
+  margin-top: 10px;
+  color: #94a3b8;
+}
+
+.dropped-collection2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dropped-realesd {
+  color: #94a3b8;
+  font-size: small;
+}
+
+.dropped-button {
+  padding: 13px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #e2e8f0;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.dropped-live::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background-color: red;
+}
+
+.dropped-collection3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .dropped-number {
+    display: none;
+  }
+
+  .dropped-list {
+    display: flex;
+    flex-wrap: wrap;
+    transform: scale(0.9);
+    justify-content: center;
+  }
+
+  .dropped-colection {
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  /* For centering the items  */
+  .dropped-desc,
+  .dropped-colection,
+  .dropped-list {
+    justify-content: center;
+  }
+
+  .dropped-titled {
+    text-align: center;
+  }
+}
