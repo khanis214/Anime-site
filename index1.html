@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scroll Fade Full Screen</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: sans-serif;
+        background-color: #0f172a;
+        color: white;
+      }
+
+      /* Normal page content (e.g., your anime cards grid) */
+      .main-content {
+        padding: 40px 20px;
+        min-height: 150vh; /* Tall enough so you can scroll down */
+      }
+
+      /* Bottom Full-Screen Section */
+      .bottom-fullscreen {
+        width: 100%;
+        min-height: 100vh; /* Makes it take up the entire screen */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 40px;
+        background: linear-gradient(135deg, #1e1b4b, #312e81);
+
+        /* Initial hidden state before scrolling to the bottom */
+        opacity: 0;
+        transform: translateY(40px);
+        transition:
+          opacity 0.8s ease-out,
+          transform 0.8s ease-out;
+      }
+
+      /* Active state added by JavaScript when scrolled into view */
+      .bottom-fullscreen.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-content">
+      <h1>Latest Anime Episodes</h1>
+      <p>Scroll down to the bottom of the page...</p>
+    </div>
+
+    <!-- Full-Screen Section at the Bottom -->
+    <section id="bottom-section" class="bottom-fullscreen">
+      <h2>Featured / Next Up</h2>
+      <p>This section fades in smoothly and fills the entire screen.</p>
+    </section>
+
+    <script>
+      const bottomSection = document.getElementById("bottom-section");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              // Fade in when user reaches the bottom
+              entry.target.classList.add("is-visible");
+            } else {
+              // Optional: remove this line if you only want it to fade in once
+              entry.target.classList.remove("is-visible");
+            }
+          });
+        },
+        {
+          threshold: 0.2, // Triggers when 20% of the bottom section enters the screen
+        },
+      );
+
+      observer.observe(bottomSection);
+    </script>
+  </body>
+</html>
