@@ -4,12 +4,24 @@ import { useEffect, useState } from "react";
 
 function Trending() {
   const [anime, setAnime] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  async function fetchingData() {
+    try {
+      setIsLoading(true);
+      const data = await fetch("https://api.tenrai.org/v1/top/anime");
+      const jsonData = await data.json();
+      setAnime(jsonData.data);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
   useEffect(() => {
-    fetch("https://api.tenrai.org/v1/top/anime")
-      // fetch("https://api.jikan.moe/v4/seasons/now")
-      .then((res) => res.json())
-      .then((data) => setAnime(data.data));
+    fetchingData();
   }, []);
+
   console.log(anime);
   if (anime.length === 0) {
     return (
@@ -34,7 +46,9 @@ function Trending() {
           </div>
         </div>
         <div className="trending-items">
-          {anime &&
+          {isLoading ? (
+            <h2>Loading</h2>
+          ) : anime ? (
             anime.map((value, index) => {
               return (
                 <div className="trending-cards">
@@ -65,7 +79,13 @@ function Trending() {
                   </div>
                 </div>
               );
-            })}
+            })
+          ) : (
+            <div className="no-internet-box">
+              <div className="spaning"></div>
+              <p className="noInternet">No Internet Connection</p>
+            </div>
+          )}
         </div>
       </section>
     </>
