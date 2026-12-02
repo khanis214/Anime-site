@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "../css/genres.css";
+import { Container } from "react-bootstrap";
 
 function Genrens() {
   // const genres = [
@@ -48,7 +49,10 @@ function Genrens() {
         <h4 className="discover-desc">Browse by genre</h4>
       </div>
       <div className="geners-items">
-        {genre &&
+        {isLoading ? (
+          <h2>Loading</h2>
+        ) : (
+          genre &&
           genre.map((value, index) => {
             if (index % 2 === 0) {
               return (
@@ -68,9 +72,8 @@ function Genrens() {
                 </a>
               );
             }
-
-            return null;
-          })}
+          })
+        )}
       </div>
     </section>
   );

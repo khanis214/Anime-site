@@ -37,8 +37,7 @@ function Droped() {
         </div>
         {isLoading ? (
           <h2>Loading</h2>
-        ) : (
-          latestEpisodes &&
+        ) : latestEpisodes ? (
           latestEpisodes
             .map((value, index) => {
               return (
@@ -84,6 +83,11 @@ function Droped() {
               );
             })
             .slice(0, 8)
+        ) : (
+          <div className="no-internet-box">
+            <div className="spaning"></div>
+            <p className="noInternet">No Internet Connection</p>
+          </div>
         )}
       </div>
     </section>
