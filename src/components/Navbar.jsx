@@ -1,5 +1,5 @@
 import "../css/Navbar.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const items = ["Browse", "Trending", "Movies", "New Season", "My List"];
 
@@ -7,7 +7,29 @@ function Navbar() {
   const [active, setActive] = useState("Browse");
   const [active_mobile, setActive_mobile] = useState("Browse");
   const [open, setOpen] = useState(false);
+  const [searchName, setSearchName] = useState("");
+  const [searchData, setSearchData] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
 
+  async function fetchingData() {
+    try {
+      setIsLoading(true);
+      const data = await fetch(
+        `https://api.tenrai.org/v1/anime?q=${searchName}`,
+      );
+      const dataJson = await data.json();
+      setSearchData(dataJson.data);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    fetchingData();
+  }, [searchName]);
+  console.log(searchData);
   return (
     <>
       <nav id="navbar" className={open ? "menu-open" : ""}>
@@ -49,7 +71,54 @@ function Navbar() {
                 type="text"
                 className="search"
                 placeholder="Search anime..."
+                onChange={(event) => {
+                  setSearchName(event.target.value);
+                  console.log(searchName);
+                }}
               />
+              <div className="search-items-box">
+                {isLoading ? (
+                  <h2>Loading</h2>
+                ) : searchData ? (
+                  searchData.map((value, index) => (
+                    <div className="search-boxs">
+                      <div className="search-box">
+                        <img
+                          className="search-img"
+                          src={value.images.webp.large_image_url}
+                          alt=""
+                        />
+
+                        <div className="hero-meta search-meta">
+                          <h4>
+                            {value.title_english === null
+                              ? value.title
+                              : value.title_english}
+                          </h4>
+                          <div className="serach-meta-box">
+                            <span className="episode">
+                              Episode {value.episodes}
+                            </span>
+                            <span className="rating">{value.score}</span>
+                          </div>
+                        </div>
+                        <a
+                          href={value.url}
+                          target="_blank"
+                          className="button-primary button-search"
+                        >
+                          Watch Now....
+                        </a>
+                      </div>
+                    </div>
+                  ))
+                ) : (
+                  <div className="no-internet-box">
+                    <div className="spaning"></div>
+                    <p className="noInternet">No Internet Connection</p>
+                  </div>
+                )}
+              </div>
             </div>
             <div className="account">M</div>
             <button
